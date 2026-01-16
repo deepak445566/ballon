@@ -1,0 +1,33 @@
+// App.js
+import React, { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Gallery from './components/Gallery';
+import ServiceList from './pages/ServiceList';
+import SubservicePage from './pages/SubservicePage';
+import SubserviceDetail from './pages/SubserviceDetail';
+import Mainservice from './components/Mainservice';
+import Navbar from './components/Navbar';
+
+
+function App() {
+  return (
+    <Router>
+      <div className="min-h-screen bg-gray-50">
+      <Navbar/>
+        <Routes>
+          <Route path="/" element={<>
+          <
+          <Gallery/>
+         <Mainservice/>
+          
+          </>}/>
+          <Route path="/service" element={<ServiceList />} />
+          <Route path="/service/:serviceId" element={<SubservicePage />} />
+            <Route path="/service/:serviceId/subservice/:subserviceId" element={<SubserviceDetail />} />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
